@@ -1,0 +1,10 @@
+from pydantic import BaseModel, Field
+
+
+class RelevanceResult(BaseModel):
+    relevant: bool = Field(description="True only if a SELECT over the listed tables can answer it")
+    reason: str = Field(description="One short sentence explaining the decision")
+    tables: list[str] = Field(default_factory=list, description="Exact table names needed")
+    assumption: str | None = Field(
+        default=None, description="If ambiguous, the interpretation chosen; else null"
+    )

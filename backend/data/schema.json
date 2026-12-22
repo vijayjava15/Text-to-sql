@@ -1,0 +1,417 @@
+{
+  "database": "vkart",
+  "generated_at": "2026-12-22T17:16:33.675121Z",
+  "schemas": [
+    {
+      "name": "public",
+      "tables": [
+        {
+          "name": "olist_customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "data_type": "text",
+              "nullable": false,
+              "is_primary_key": true
+            },
+            {
+              "name": "customer_unique_id",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "customer_zip_code_prefix",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "customer_city",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "customer_state",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "olist_geolocation",
+          "columns": [
+            {
+              "name": "geolocation_zip_code_prefix",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "geolocation_lat",
+              "data_type": "double precision",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "geolocation_lng",
+              "data_type": "double precision",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "geolocation_city",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "geolocation_state",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "olist_order_items",
+          "columns": [
+            {
+              "name": "order_id",
+              "data_type": "text",
+              "nullable": false,
+              "is_primary_key": true
+            },
+            {
+              "name": "order_item_id",
+              "data_type": "integer",
+              "nullable": false,
+              "is_primary_key": true
+            },
+            {
+              "name": "product_id",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "seller_id",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "shipping_limit_date",
+              "data_type": "timestamp without time zone",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "price",
+              "data_type": "numeric",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "freight_value",
+              "data_type": "numeric",
+              "nullable": true,
+              "is_primary_key": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "order_id",
+              "ref_schema": "public",
+              "ref_table": "olist_orders",
+              "ref_column": "order_id"
+            },
+            {
+              "column": "product_id",
+              "ref_schema": "public",
+              "ref_table": "olist_products",
+              "ref_column": "product_id"
+            },
+            {
+              "column": "seller_id",
+              "ref_schema": "public",
+              "ref_table": "olist_sellers",
+              "ref_column": "seller_id"
+            }
+          ]
+        },
+        {
+          "name": "olist_order_payments",
+          "columns": [
+            {
+              "name": "order_id",
+              "data_type": "text",
+              "nullable": false,
+              "is_primary_key": true
+            },
+            {
+              "name": "payment_sequential",
+              "data_type": "integer",
+              "nullable": false,
+              "is_primary_key": true
+            },
+            {
+              "name": "payment_type",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "payment_installments",
+              "data_type": "integer",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "payment_value",
+              "data_type": "numeric",
+              "nullable": true,
+              "is_primary_key": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "order_id",
+              "ref_schema": "public",
+              "ref_table": "olist_orders",
+              "ref_column": "order_id"
+            }
+          ]
+        },
+        {
+          "name": "olist_order_reviews",
+          "columns": [
+            {
+              "name": "review_id",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "order_id",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "review_score",
+              "data_type": "integer",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "review_comment_title",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "review_comment_message",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "review_creation_date",
+              "data_type": "timestamp without time zone",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "review_answer_timestamp",
+              "data_type": "timestamp without time zone",
+              "nullable": true,
+              "is_primary_key": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "order_id",
+              "ref_schema": "public",
+              "ref_table": "olist_orders",
+              "ref_column": "order_id"
+            }
+          ]
+        },
+        {
+          "name": "olist_orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "data_type": "text",
+              "nullable": false,
+              "is_primary_key": true
+            },
+            {
+              "name": "customer_id",
+              "data_type": "text",
+              "nullable": false,
+              "is_primary_key": false
+            },
+            {
+              "name": "order_status",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "order_purchase_timestamp",
+              "data_type": "timestamp without time zone",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "order_approved_at",
+              "data_type": "timestamp without time zone",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "order_delivered_carrier_date",
+              "data_type": "timestamp without time zone",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "order_delivered_customer_date",
+              "data_type": "timestamp without time zone",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "order_estimated_delivery_date",
+              "data_type": "timestamp without time zone",
+              "nullable": true,
+              "is_primary_key": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "customer_id",
+              "ref_schema": "public",
+              "ref_table": "olist_customers",
+              "ref_column": "customer_id"
+            }
+          ]
+        },
+        {
+          "name": "olist_product_category_name_translation",
+          "columns": [
+            {
+              "name": "product_category_name",
+              "data_type": "text",
+              "nullable": false,
+              "is_primary_key": true
+            },
+            {
+              "name": "product_category_name_english",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "olist_products",
+          "columns": [
+            {
+              "name": "product_id",
+              "data_type": "text",
+              "nullable": false,
+              "is_primary_key": true
+            },
+            {
+              "name": "product_category_name",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "product_name_lenght",
+              "data_type": "integer",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "product_description_lenght",
+              "data_type": "integer",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "product_photos_qty",
+              "data_type": "integer",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "product_weight_g",
+              "data_type": "integer",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "product_length_cm",
+              "data_type": "integer",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "product_height_cm",
+              "data_type": "integer",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "product_width_cm",
+              "data_type": "integer",
+              "nullable": true,
+              "is_primary_key": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "olist_sellers",
+          "columns": [
+            {
+              "name": "seller_id",
+              "data_type": "text",
+              "nullable": false,
+              "is_primary_key": true
+            },
+            {
+              "name": "seller_zip_code_prefix",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "seller_city",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            },
+            {
+              "name": "seller_state",
+              "data_type": "text",
+              "nullable": true,
+              "is_primary_key": false
+            }
+          ],
+          "foreign_keys": []
+        }
+      ]
+    }
+  ]
+}

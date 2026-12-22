@@ -1,0 +1,5 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic-settings>=2.4
+# fastapi 0.165 telemetry breaks with opentelemetry-api 1.46 (get_logger signature change)
+opentelemetry-api>=1.44,<1.46
